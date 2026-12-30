@@ -1,0 +1,29 @@
+{
+  "name": "jest-practice",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "test:allure": "jest --env=allure-jest/node",
+    "test:junit": "jest --reporters=default --reporters=jest-junit",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report",
+    "allure:serve": "allure serve allure-results",
+    "test:json": "node -e \"require('node:fs').mkdirSync('reports',{recursive:true})\" && jest --json --outputFile=reports/jest-results.json",
+    "test:html": "jest --config=jest.html.config.cjs"
+  },
+  "type": "commonjs",
+  "private": true,
+  "devDependencies": {
+    "allure-commandline": "^2.46.2",
+    "allure-jest": "^3.17.0",
+    "jest": "^30.5.2",
+    "jest-environment-node": "^30.5.2",
+    "jest-html-reporters": "^4.0.0",
+    "jest-junit": "^17.0.0"
+  },
+  "jest-junit": {
+    "outputDirectory": "reports",
+    "outputName": "junit.xml"
+  }
+}
